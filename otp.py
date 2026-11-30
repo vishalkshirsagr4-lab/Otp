@@ -779,7 +779,10 @@ async def monitor_loop(app):
     while True:
         try:
             r = await client_async.get(f"{BASE_URL}/api/success-otp-info")
-            res = r.json()
+            res = safe_json(r)
+            if not res:
+               await asyncio.sleep(CHECK_INTERVAL)
+               continue
             if "data" in res and "otps" in res["data"]:
                 otps = res["data"]["otps"]
                 paid_data = load_data(PAID_SMS_FILE)
