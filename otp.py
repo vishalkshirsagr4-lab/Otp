@@ -130,6 +130,18 @@ T_CANCEL = ["🛑 CANCEL", "🛑 বাতিল", "🛑 ABORT"]
 request_queue = asyncio.Queue()
 MAX_WORKERS = 5000
 
+def safe_json(response):
+    """Return parsed JSON or None if the body isn't valid JSON."""
+    try:
+        text = response.text.strip()
+        if not text:
+            print(f"[safe_json] Empty body | status={response.status_code} | url={response.url}")
+            return None
+        return response.json()
+    except Exception as e:
+        print(f"[safe_json] Non-JSON body | status={response.status_code} | url={response.url} | body={response.text[:300]!r} | err={e}")
+        return None
+
 client_async = httpx.AsyncClient(
     timeout=httpx.Timeout(connect=3.0, read=8.0, write=5.0, pool=3.0),
     headers={"X-API-Key": API_KEY},
@@ -147,7 +159,9 @@ async def _do_liveaccess_fetch():
     global _liveaccess_cache
     try:
         r = await client_async.get(f"{BASE_URL}/api/liveaccess")
-        data = r.json()
+        data = safe_json(r)
+        if not data:
+            return
         if data.get("status") == "ok":
             svcs = data.get("services", [])
             if svcs:
@@ -155,6 +169,7 @@ async def _do_liveaccess_fetch():
                 print(f"[liveaccess] cache updated — {len(svcs)} service(s)")
     except Exception as e:
         print(f"[liveaccess] fetch error: {e}")
+
 
 async def liveaccess_refresh_loop():
     while True:
