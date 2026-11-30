@@ -14,7 +14,7 @@ from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, Con
 
 # ==================== CONFIG SECTION ====================
 
-BOT_TOKEN = "9065503469:AAGVkhIwq3ZrO4EeqpSJ0EDiVdAx_65ctCg"
+BOT_TOKEN = "9245009865:AAEMr26CwYGlE1SkvxxACVF9KdAbRJvjUNM"
 API_KEY = "MURAD_7431E56C7564E91505723DA4"
 BASE_URL = "https://fastxotp.com/@Access/@Bot/3oo9/@public"           # trailing slash ছাড়া বা সহ অটো হ্যান্ডেল হবে
 USER_DATA_FILE = "users.json"
